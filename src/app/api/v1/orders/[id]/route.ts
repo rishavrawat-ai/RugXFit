@@ -49,7 +49,7 @@ export async function GET(
         const serializedOrder = {
             ...order,
             total: Number(order.total),
-            items: order.items.map((item) => ({
+            items: order.items.map((item: any) => ({
                 ...item,
                 price: Number(item.price),
                 variant: {

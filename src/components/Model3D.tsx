@@ -2,26 +2,7 @@ import { useState, useEffect, forwardRef, useImperativeHandle, useRef } from "re
 import Image from "next/image";
 
 // Add type definition for model-viewer web component
-declare global {
-    namespace JSX {
-        interface IntrinsicElements {
-            'model-viewer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement> & {
-                src?: string;
-                poster?: string;
-                alt?: string;
-                loading?: 'auto' | 'lazy' | 'eager';
-                'camera-controls'?: boolean;
-                'auto-rotate'?: boolean;
-                'camera-orbit'?: string;
-                'shadow-intensity'?: string;
-                exposure?: string;
-                ar?: boolean;
-                'ar-modes'?: string;
-                onLoad?: () => void;
-            }, HTMLElement>;
-        }
-    }
-}
+
 
 interface Model3DProps {
     src: string;

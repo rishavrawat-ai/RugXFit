@@ -10,9 +10,9 @@ export async function GET() {
         });
 
         // Convert Decimal to number for JSON serialization
-        const serializedProducts = products.map((product) => ({
+        const serializedProducts = products.map((product: any) => ({
             ...product,
-            variants: product.variants.map((variant) => ({
+            variants: product.variants.map((variant: any) => ({
                 ...variant,
                 price: Number(variant.price),
             })),

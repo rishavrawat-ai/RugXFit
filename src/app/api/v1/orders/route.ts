@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
         // address: { line1, city, zip }
 
         // Create order in a transaction
-        const order = await prisma.$transaction(async (tx) => {
+        const order = await prisma.$transaction(async (tx: any) => {
             // Create Order
             const newOrder = await tx.order.create({
                 data: {
@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
         const serializedOrder = {
             ...order,
             total: Number(order.total),
-            items: order.items.map((item) => ({
+            items: order.items.map((item: any) => ({
                 ...item,
                 price: Number(item.price),
             })),
@@ -112,10 +112,10 @@ export async function GET(req: NextRequest) {
         });
 
         // Serialize Decimals
-        const serializedOrders = orders.map((order) => ({
+        const serializedOrders = orders.map((order: any) => ({
             ...order,
             total: Number(order.total),
-            items: order.items.map((item) => ({
+            items: order.items.map((item: any) => ({
                 ...item,
                 price: Number(item.price),
                 variant: {

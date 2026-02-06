@@ -24,7 +24,7 @@ export async function GET(
         // Convert Decimal to number for JSON serialization
         const serializedProduct = {
             ...product,
-            variants: product.variants.map((variant) => ({
+            variants: product.variants.map((variant: any) => ({
                 ...variant,
                 price: Number(variant.price),
             })),
